@@ -246,6 +246,16 @@
     var toggle = $(".nav__toggle");
     var links = $("#nav-links");
 
+    // Logo: scroll back to the top without reloading, and clear any
+    // "#section" from the address bar so it shows the plain main URL.
+    $(".nav__brand").addEventListener("click", function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (location.hash || location.search) history.replaceState(null, "", location.pathname);
+      toggle.setAttribute("aria-expanded", "false");
+      links.classList.remove("is-open");
+    });
+
     function onScroll() { header.classList.toggle("is-scrolled", window.scrollY > 20); }
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
