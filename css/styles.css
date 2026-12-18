@@ -771,6 +771,27 @@ h1, h2, h3 {
   align-items: center;
   gap: 1rem 1.25rem;
 }
+.booking__fallback {
+  flex-basis: 100%;
+  margin: 0;
+  padding: .85rem 1.1rem;
+  border-radius: 12px;
+  background: rgba(255, 194, 61, .12);
+  border: 1px solid rgba(255, 194, 61, .35);
+  color: var(--cream);
+}
+.linklike {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.linklike:hover { color: var(--orange); }
+
 .booking__contact {
   flex-basis: 100%;
   margin: .5rem 0 0;

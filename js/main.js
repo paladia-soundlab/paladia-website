@@ -209,6 +209,23 @@
       var subject = encodeURIComponent("Booking inquiry: Paladia");
       var body = encodeURIComponent("Hi Paladia,\n\nDate(s):\nVenue / event:\nCity:\nSet length:\nAnything else:\n\nThanks!");
       $("#book-email").href = "mailto:" + L.email + "?subject=" + subject + "&body=" + body;
+
+      // Many visitors (e.g. Gmail-in-the-browser users) have no email app
+      // set up, so the mailto link silently does nothing. After a click,
+      // offer Gmail and copy-to-clipboard as backups.
+      $("#book-gmail").href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(L.email) + "&su=" + subject + "&body=" + body;
+      $("#book-email").addEventListener("click", function () {
+        setTimeout(function () { $("#book-fallback").hidden = false; }, 700);
+      });
+      $("#book-copy").addEventListener("click", function () {
+        var btn = this;
+        var done = function () { btn.textContent = "copied " + L.email + "!"; };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(L.email).then(done, function () { btn.textContent = L.email; });
+        } else {
+          btn.textContent = L.email; // no clipboard access (e.g. plain http): show it to copy by hand
+        }
+      });
       var t = $("#booking-email-text");
       t.href = "mailto:" + L.email;
       t.textContent = L.email;
