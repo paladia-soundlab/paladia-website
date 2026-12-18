@@ -1,0 +1,22 @@
+# Private band notes: phone number, private demo links, money. Never publish.
+paladia-everything.md
+
+# Drop-box for raw, full-size photos. Optimized copies go in images/.
+photos/
+
+.DS_Store
+*.swp
+.claude/settings.local.json
+
+# Full-size originals dropped into images/. The site uses the smaller
+# web copies, so these stay on your computer and are never published.
+images/palaida-full-band-rafter.PNG
+images/gallery/paladia-*
+
+# PDFs kept off the site: the bookers-only EPK has a phone number,
+# and the MMAE flyer is reference material.
+images/*.pdf
+
+# Local font check page
+font-test.html
+font-compare.html
