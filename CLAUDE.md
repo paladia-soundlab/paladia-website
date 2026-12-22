@@ -12,7 +12,7 @@ Bandmates edit this site with their own Claude Code. Many of them are not develo
 - `js/content.js`: **almost every routine edit happens here.** Shows, members, clips, EP, gallery photos and links.
 - `js/main.js`: turns `content.js` into the page. Rarely needs changes.
 - `css/styles.css`: all styling. The palette lives in the `:root` variables at the top.
-- `images/`: `band/` for the full-band photo, `gallery/` for live photos, plus `favicon.svg` and `share.jpg` (the preview image when the link is shared on social media).
+- `images/`: `band/` for the full-band photo, `gallery/` for live photos, `logo/` for the logo and wave art, plus `favicon.svg` and `share.jpg` (the preview image when the link is shared on social media).
 - `images/gallery/thumbs/`: small copies of the gallery photos, same file names. The grid shows these; the photo viewer opens the full ones.
 - `epk/`: the **public** EPK PDF.
 - `404.html`: the page people see at a mistyped address. `robots.txt` and `sitemap.xml` are for search engines.
@@ -61,9 +61,12 @@ If two bandmates edited at once and git reports a conflict in `content.js`, keep
 ## Style notes
 
 - Voice: warm, groovy, short. The tagline is **"BluesFunk JamRock"** (the old "Ashkenazi Power Funk" is retired).
-- The look is 70s cosmic funk: midnight blue, sunset orange, warm gold, electric purple. **Caprasimo** for headings, **Fraunces italic** only for the italic "BluesFunk JamRock" tagline, **Space Grotesk** for body text.
+- The look comes from the logo: psychedelic waves on warm paper. Deep teal, cream, sunset red and orange, with lavender, sky blue and sea green as accents. (The old midnight-blue sunset look is retired.) **Caprasimo** for headings, **Fraunces italic** only for the italic "BluesFunk JamRock" tagline, **Space Grotesk** for body text.
 - **Fonts are self-hosted static files in `fonts/`**, loaded by the `@font-face` rules at the top of `css/styles.css`. **Never add a Google Fonts link.**
   - Don't use upright Fraunces for headings: its capital J looks broken at small sizes. The band rejected it.
   - Caprasimo has one heavy weight. Its `@font-face` covers weights 400–900 so headings never get fake-bolded. It has no italic, so italic display text uses `var(--font-display-italic)` (Fraunces 700 italic, baked static with the soft, wonky setting).
   - Space Grotesk is available in 400/500/700. If a design needs another weight, bake a static file with the fontTools instancer rather than using a weight that isn't there.
+- **Logo:** `images/logo/paladia-logo.svg` is the lettering, sharp at any size. Never retype "Paladia" in a font where the logo should go, and don't recolor or stretch it. `paladia-logo-banner.jpg` is the original artwork.
+- **Wave art:** `waves-top.webp` and `waves-bottom.webp` are the artwork's waves without the lettering. They frame the top of the page and the footer. `divider.svg` and `divider-edge.svg` draw the stripes between sections.
+- **Colors:** use the variables at the top of `css/styles.css`, not new color codes. For a dark teal section, add the `on-teal` class and the text colors switch by themselves. Orange, lavender, blue and sea green are for shapes and borders; they're too light for text on cream.
 - Keep it accessible: alt text on images, readable contrast, and it must work on phones.
