@@ -5,7 +5,15 @@
 (function () {
   "use strict";
 
+  // If content.js has a typo the browser skips the whole file. The page then
+  // falls back to these links and hides the sections it can't fill.
+  var contentLoaded = !!window.PALADIA;
   var C = window.PALADIA || {};
+  C.links = Object.assign({
+    email: "paladiasoundlab@gmail.com",
+    instagram: "https://www.instagram.com/paladiasoundlab/",
+    facebook: "https://www.facebook.com/paladiasoundlab/"
+  }, C.links);
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
   function $(sel) { return document.querySelector(sel); }
@@ -34,6 +42,11 @@
     return new Date(d.getFullYear(), d.getMonth(), d.getDate());
   }
 
+  // Reserve a photo's space before it loads, so nothing jumps around
+  function setSize(img, photo) {
+    if (photo.w && photo.h) { img.width = photo.w; img.height = photo.h; }
+  }
+
   /* ---------- Members ---------- */
   function renderMembers() {
     var list = $("#members-list");
@@ -44,6 +57,7 @@
     if (bp && bp.src) {
       img.src = bp.src;
       img.alt = bp.alt || "Paladia";
+      setSize(img, bp);
       img.hidden = false;
     } else {
       $(".band-photo__ltr").hidden = true;
@@ -94,7 +108,7 @@
       up.appendChild(ul);
     } else {
       up.appendChild(el("div", { class: "shows__empty reveal" }, [
-        el("p", { class: "shows__empty-title", text: "New dates coming soon" }),
+        el("p", { class: "shows__empty-title", text: contentLoaded ? "New dates coming soon" : "Find our latest dates on Instagram" }),
         (function () {
           var p = el("p");
           p.append("Follow ");
@@ -171,9 +185,12 @@
     }
 
     photos.forEach(function (p, i) {
-      var btn = el("button", { class: "gallery__button", type: "button", "aria-label": "Open photo: " + p.alt }, [
-        el("img", { src: p.src, alt: p.alt, loading: "lazy" })
-      ]);
+      // The grid uses the small copy; the photo viewer opens the full one.
+      var img = el("img", { alt: p.alt, loading: "lazy" });
+      setSize(img, p);
+      img.addEventListener("error", function () { img.src = p.src; }, { once: true });
+      img.src = p.src.replace("images/gallery/", "images/gallery/thumbs/");
+      var btn = el("button", { class: "gallery__button", type: "button", "aria-label": "Open photo: " + p.alt }, [img]);
       btn.addEventListener("click", function () { openLightbox(i); });
       grid.appendChild(el("li", { class: "gallery__item reveal" }, [btn]));
     });
@@ -265,6 +282,12 @@
       toggle.setAttribute("aria-expanded", String(!open));
       links.classList.toggle("is-open", !open);
     });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || toggle.getAttribute("aria-expanded") !== "true") return;
+      toggle.setAttribute("aria-expanded", "false");
+      links.classList.remove("is-open");
+      toggle.focus();
+    });
     links.addEventListener("click", function (e) {
       if (e.target.tagName === "A") {
         toggle.setAttribute("aria-expanded", "false");
@@ -305,12 +328,117 @@
     items.forEach(function (n) { io.observe(n); });
   }
 
-  renderMembers();
-  renderShows();
-  renderListen();
-  renderClips();
-  renderGallery();
-  renderLinks();
-  initNav();
-  initReveal();
+  /* ---------- Section links ----------
+   * The Instagram clips change height as they load, which pushes the sections
+   * below them down. After a section link is clicked, keep aiming at that
+   * section until the visitor scrolls, taps or types (or 10 seconds pass).
+   */
+  function initSectionLinks() {
+    if (!("ResizeObserver" in window)) return;
+    var target = null;
+    var timer;
+    var watcher = new ResizeObserver(function () {
+      if (target) target.scrollIntoView();
+    });
+
+    function release() {
+      target = null;
+      clearTimeout(timer);
+      watcher.disconnect();
+    }
+    function aimAt(hash) {
+      release();
+      target = hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+      if (!target) return;
+      watcher.observe(document.body);
+      timer = setTimeout(release, 10000);
+    }
+
+    ["wheel", "touchstart", "pointerdown", "keydown"].forEach(function (type) {
+      window.addEventListener(type, release, { passive: true });
+    });
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest("a[href^='#']");
+      if (a) aimAt(a.getAttribute("href"));
+    });
+
+    // Someone opened a link like /#booking: go straight there once the page is ready
+    if (location.hash) {
+      aimAt(location.hash);
+      window.addEventListener("load", function () {
+        if (target) target.scrollIntoView({ behavior: "instant" });
+      });
+    }
+  }
+
+  /* ---------- Show details for Google ----------
+   * Describes each upcoming show in the format search engines read.
+   */
+  // "7:30–9:30 PM" -> { start: "19:30", end: "21:30" }; null if it can't be read
+  function parseTimes(text) {
+    var m = /^\s*(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?(?:\s*[-–—]\s*(\d{1,2})(?::(\d{2}))?\s*(AM|PM))?\s*$/i.exec(text || "");
+    if (!m || !(m[3] || m[6])) return null;
+    function to24(h, min, half) {
+      h = Number(h) % 12 + (/pm/i.test(half) ? 12 : 0);
+      return (h < 10 ? "0" : "") + h + ":" + (min || "00");
+    }
+    var end = m[4] ? to24(m[4], m[5], m[6]) : null;
+    var start = to24(m[1], m[2], m[3] || m[6]);
+    if (end && end <= start) {
+      if (!m[3]) return null;  // "10–1 AM": can't tell which half of the day it starts
+      end = null;              // runs past midnight: the start time is enough
+    }
+    return { start: start, end: end };
+  }
+
+  // Baltimore's offset from UTC on a given day: "-05:00" in winter, "-04:00" in summer
+  function baltimoreOffset(date) {
+    var noon = new Date(date + "T17:00:00Z");
+    var hour = Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", hourCycle: "h23" }).format(noon));
+    return hour === 13 ? "-04:00" : "-05:00";
+  }
+
+  function describeShows() {
+    var site = "https://paladiasoundlab.com/";
+    var events = (C.shows || []).filter(function (s) { return parseDate(s.date) >= today(); }).map(function (s) {
+      var times = parseTimes(s.time);
+      var event = {
+        "@context": "https://schema.org",
+        "@type": "MusicEvent",
+        name: "Paladia at " + s.venue,
+        startDate: times ? s.date + "T" + times.start + baltimoreOffset(s.date) : s.date,
+        eventStatus: "https://schema.org/EventScheduled",
+        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+        location: { "@type": "Place", name: s.venue, address: s.city },
+        performer: { "@type": "MusicGroup", name: "Paladia", url: site },
+        image: [site + "images/share.jpg"],
+        description: s.note || "Paladia, BluesFunk JamRock from Baltimore, live at " + s.venue + ".",
+        url: site + "#shows"
+      };
+      if (times && times.end) event.endDate = s.date + "T" + times.end + baltimoreOffset(s.date);
+      return event;
+    });
+    if (events.length) document.head.appendChild(el("script", { type: "application/ld+json", text: JSON.stringify(events) }));
+  }
+
+  /* ---------- When content.js can't be read ---------- */
+  function handleMissingContent() {
+    if (contentLoaded) return;
+    document.documentElement.classList.add("content-missing");
+    // Only shown in the local preview, never on the live site
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+      document.body.prepend(el("p", {
+        class: "content-error", role: "alert",
+        text: "js/content.js has a mistake" + (window.PALADIA_ERROR ? " near " + window.PALADIA_ERROR : "") + ". Look for a missing comma or quote mark. Don't publish until this message is gone."
+      }));
+    }
+  }
+
+  // Run each part on its own, so a problem in one can't stop the others
+  [
+    handleMissingContent, renderMembers, renderShows, renderListen, renderClips, renderGallery,
+    renderLinks, initNav, initSectionLinks, initReveal, describeShows
+  ].forEach(function (part) {
+    try { part(); } catch (err) { console.error(err); }
+  });
 })();

@@ -724,9 +724,9 @@ h1, h2, h3 {
 .lightbox__close,
 .lightbox__nav {
   position: absolute;
-  background: rgba(255, 243, 220, .1);
+  background: rgba(5, 7, 22, .75);
   color: var(--cream);
-  border: 0;
+  border: 2px solid rgba(255, 243, 220, .7);
   border-radius: 50%;
   width: 52px; height: 52px;
   font-size: 2rem;
@@ -835,6 +835,29 @@ h1, h2, h3 {
 .footer__links a { color: var(--cream); font-weight: 700; text-decoration: none; }
 .footer__links a:hover { color: var(--gold); }
 .footer__copy { flex-basis: 100%; margin: 0; color: rgba(217, 207, 232, .6); font-size: .85rem; }
+
+/* ---------- When content.js can't be read ---------- */
+.content-missing #band-title,
+.content-missing .band-photo,
+.content-missing .shows__venues,
+.content-missing .gallery,
+.content-missing .nav__links li:has([href="#gallery"]) { display: none; }
+
+.content-error {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 200;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  background: var(--gold);
+  color: var(--midnight);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---------- 404 page ---------- */
+.not-found .hero { padding-bottom: 7rem; }
+.not-found .hero__title { font-size: clamp(2.8rem, 9vw, 6rem); }
 
 /* ---------- Motion ---------- */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }

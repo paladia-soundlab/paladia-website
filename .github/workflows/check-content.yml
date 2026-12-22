@@ -1,0 +1,12 @@
+# Checks js/content.js after every push. If something is wrong, GitHub marks
+# the commit with a red X. It doesn't stop the site from publishing.
+name: Check site content
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: node tools/check-content.js

@@ -35,7 +35,7 @@ window.PALADIA = {
     // { date: "2027-02-06", time: "9:00 PM", venue: "Cat's Eye Pub", city: "Fells Point, Baltimore, MD", ticketUrl: "", note: "" },
 
     { date: "2027-01-14", time: "7:30–9:30 PM", venue: "Katz Jewish Music Center at MMAE", city: "7000 Rockland Hills Dr, Baltimore, MD 21209", ticketUrl: "https://mmae.org/event/paladia/", note: "Live show + open jam session. Musicians welcome to sit in! $5 tickets, BYOB." },
-    { date: "2027-02-20", venue: "Cat's Eye Pub", city: "Fells Point, Baltimore, MD", ticketUrl: "https://www.facebook.com/CatsEyePub", ticketLabel: "Free show – details" }
+    { date: "2027-02-20", time: "4:00–8:00 PM", venue: "Cat's Eye Pub", city: "Fells Point, Baltimore, MD", ticketUrl: "https://www.facebook.com/CatsEyePub", ticketLabel: "Free show – details" }
   ],
 
   /* ---------- PLACES WE'VE PLAYED ----------
@@ -58,6 +58,7 @@ window.PALADIA = {
    */
   bandPhoto: {
     src: "images/band/full-band-rafters.jpg",
+    w: 1448, h: 1086,   // the photo's width and height in pixels
     alt: "The five members of Paladia leaning on a railing under wooden rafters and string lights. Left to right: Ben, Erin, Ryan, Judah and Mike."
   },
 
@@ -76,7 +77,7 @@ window.PALADIA = {
    */
   clips: [
     { title: "\"Whole Animal\" live debut — Cat's Eye Pub", url: "https://www.instagram.com/reel/DPKEil9ERDG/" },
-    { title: "Live at Cat's Eye Pub", url: "https://www.instagram.com/reel/DWM2c8XEStW/" }
+    { title: "\"Whole Animal\" at The Watermelon Room", url: "https://www.instagram.com/reel/Da6I2sLqQrh/" }
   ],
 
   /* ---------- LISTEN ----------
@@ -96,20 +97,24 @@ window.PALADIA = {
   /* ---------- GALLERY ----------
    * Photos in images/gallery/. Always write a short alt description
    * (what's in the photo) for screen readers and search engines.
+   * w and h are the photo's width and height in pixels. They hold the
+   * photo's spot while it loads, so the menu links land in the right place.
+   * Each photo also needs a small copy with the same file name in
+   * images/gallery/thumbs/. CLAUDE.md has the commands.
    */
   gallery: [
-    { src: "images/gallery/catseye-crowd-2026.jpg",        alt: "Paladia playing to a packed, smiling crowd at Cat's Eye Pub, August 2026" },
-    { src: "images/gallery/pearlstone-stage-arch.jpg",     alt: "The band on the Pearlstone festival stage, framed by the round arch with the lake behind" },
-    { src: "images/gallery/erin-vivian-lewis-vocals.jpg",  alt: "Erin Vivian Lewis singing into a studio microphone, eyes closed" },
-    { src: "images/gallery/pearlstone-guitar-sax.jpg",     alt: "Guitar and saxophone side by side on the Pearlstone festival stage" },
-    { src: "images/gallery/ben-graham-putter-drums.jpg",   alt: "Ben Graham-Putter mid-hit on the drums under pink and purple lights" },
-    { src: "images/gallery/full-band-outside.jpg",         alt: "The five members of Paladia standing in front of a graffiti wall" },
-    { src: "images/gallery/ryan-comstock-sax.jpg",         alt: "Ryan Comstock playing saxophone, shown three times in one frame" },
-    { src: "images/gallery/pearlstone-vocals.jpg",         alt: "Lead vocals on the Pearlstone festival stage" },
-    { src: "images/gallery/judah-bennett-guitar.jpg",      alt: "Judah Bennett playing guitar in the studio" },
-    { src: "images/gallery/full-band-mannequin.jpg",       alt: "The band clowning around with a mannequin in front of a silver tinsel curtain" },
-    { src: "images/gallery/mike-jazz-bass.jpg",            alt: "Mike Jazz playing a teal bass under green and red lights" },
-    { src: "images/gallery/pearlstone-stage-wide.jpg",     alt: "Wide view of Paladia on the Pearlstone amphitheater stage under its wooden roof" }
+    { src: "images/gallery/catseye-crowd-2026.jpg",        w: 1440, h: 1440, alt: "Paladia playing to a packed, smiling crowd at Cat's Eye Pub, August 2026" },
+    { src: "images/gallery/pearlstone-stage-arch.jpg",     w: 1206, h: 1600, alt: "The band on the Pearlstone festival stage, framed by the round arch with the lake behind" },
+    { src: "images/gallery/erin-vivian-lewis-vocals.jpg",  w: 1600, h: 1067, alt: "Erin Vivian Lewis singing into a studio microphone, eyes closed" },
+    { src: "images/gallery/pearlstone-guitar-sax.jpg",     w: 1200, h: 1600, alt: "Guitar and saxophone side by side on the Pearlstone festival stage" },
+    { src: "images/gallery/ben-graham-putter-drums.jpg",   w: 1600, h: 1067, alt: "Ben Graham-Putter mid-hit on the drums under pink and purple lights" },
+    { src: "images/gallery/full-band-outside.jpg",         w: 1448, h: 1086, alt: "The five members of Paladia standing in front of a graffiti wall" },
+    { src: "images/gallery/ryan-comstock-sax.jpg",         w: 1600, h: 900, alt: "Ryan Comstock playing saxophone, shown three times in one frame" },
+    { src: "images/gallery/pearlstone-vocals.jpg",         w: 1024, h: 1365, alt: "Lead vocals on the Pearlstone festival stage" },
+    { src: "images/gallery/judah-bennett-guitar.jpg",      w: 1067, h: 1600, alt: "Judah Bennett playing guitar in the studio" },
+    { src: "images/gallery/full-band-mannequin.jpg",       w: 1600, h: 1067, alt: "The band clowning around with a mannequin in front of a silver tinsel curtain" },
+    { src: "images/gallery/mike-jazz-bass.jpg",            w: 1600, h: 1067, alt: "Mike Jazz playing a teal bass under green and red lights" },
+    { src: "images/gallery/pearlstone-stage-wide.jpg",     w: 1024, h: 1365, alt: "Wide view of Paladia on the Pearlstone amphitheater stage under its wooden roof" }
   ],
 
   /* ---------- LINKS ---------- */
@@ -118,6 +123,6 @@ window.PALADIA = {
     instagram: "https://www.instagram.com/paladiasoundlab/",
     facebook: "https://www.facebook.com/paladiasoundlab/",
     // Public EPK only (the one with NO demo links). Set to "" to hide the button.
-    epk: ""
+    epk: "epk/paladia-public-epk-2026.pdf"
   }
 };

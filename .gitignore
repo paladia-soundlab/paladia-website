@@ -16,6 +16,7 @@ images/gallery/paladia-*
 # PDFs kept off the site: the bookers-only EPK has a phone number,
 # and the MMAE flyer is reference material.
 images/*.pdf
+Paladia_EPK_2026*.pdf
 
 # Local font check page
 font-test.html

@@ -17,6 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
   <!-- Self-hosted static fonts (see css/styles.css @font-face and fonts/) -->
   <link rel="preload" href="fonts/caprasimo-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -92,7 +93,7 @@
           <p>Grooves that grab you, guitar lines that soar, sax lines that lift off, and rhythms that won't let go. Every show is its own trip, and the room becomes part of the band: strangers become friends.</p>
         </div>
 
-        <h3 class="subhead">The band</h3>
+        <h3 class="subhead" id="band-title">The band</h3>
         <figure class="band-photo reveal">
           <img class="band-photo__img" id="band-photo" src="" alt="" loading="lazy" hidden>
           <figcaption>
@@ -223,6 +224,12 @@
     <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next photo">›</button>
   </dialog>
 
+  <!-- Notes where a typo in content.js is, for the message in the local preview -->
+  <script>
+    window.addEventListener("error", function (e) {
+      if (/content\.js/.test(e.filename || "")) window.PALADIA_ERROR = "line " + e.lineno;
+    });
+  </script>
   <script src="js/content.js"></script>
   <script src="js/main.js"></script>
 </body>
