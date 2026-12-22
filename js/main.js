@@ -149,20 +149,36 @@
     var clips = C.clips || [];
     if (!clips.length) { wrap.hidden = true; return; }
 
+    var needsInstagram = false;
     clips.forEach(function (c) {
-      var quote = el("blockquote", {
-        class: "instagram-media",
-        "data-instgrm-permalink": c.url,
-        "data-instgrm-version": "14"
-      }, [
-        el("a", { class: "clip__fallback", href: c.url, target: "_blank", rel: "noopener", text: "▶ Watch on Instagram" })
-      ]);
-      wrap.appendChild(el("div", { class: "clip reveal" }, [
+      var player;
+      if (/^https:\/\/(www\.)?facebook\.com\//.test(c.url)) {
+        player = el("iframe", {
+          class: "clip__facebook",
+          src: "https://www.facebook.com/plugins/video.php?show_text=false&href=" + encodeURIComponent(c.url),
+          title: c.title, loading: "lazy", allowfullscreen: "",
+          allow: "autoplay; encrypted-media; picture-in-picture; web-share"
+        });
+      } else {
+        needsInstagram = true;
+        player = el("blockquote", {
+          class: "instagram-media",
+          "data-instgrm-permalink": c.url,
+          "data-instgrm-version": "14"
+        }, [
+          el("a", { class: "clip__fallback", href: c.url, target: "_blank", rel: "noopener", text: "▶ Watch on Instagram" })
+        ]);
+      }
+      wrap.appendChild(el("div", { class: "clip reveal" + (c.wide ? " clip--wide" : "") }, [
         el("h3", { class: "clip__title", text: c.title }),
-        quote
+        player,
+        c.credit ? el("p", { class: "clip__credit" }, [
+          el("a", { href: c.url, target: "_blank", rel: "noopener", text: "Video by " + c.credit })
+        ]) : null
       ]));
     });
 
+    if (!needsInstagram) return;
     var s = document.createElement("script");
     s.async = true;
     s.src = "https://www.instagram.com/embed.js";

@@ -589,6 +589,22 @@ h1, h2, h3 {
   align-items: start;
 }
 
+/* A sideways video gets the wider column next to an upright one */
+@media (min-width: 821px) {
+  .clips:has(.clip--wide) { grid-template-columns: 1.6fr 1fr; align-items: center; }
+}
+
+.clip__facebook {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border: 0;
+  border-radius: var(--radius);
+  background: #000;
+}
+.clip--wide .clip__facebook { aspect-ratio: 16 / 9; }
+.clip__credit { margin: .6rem 0 0; font-size: .95rem; }
+
 .clip__title {
   margin: 0 0 .75rem;
   font-size: 1.15rem;

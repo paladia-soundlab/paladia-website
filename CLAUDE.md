@@ -29,7 +29,7 @@ Dates are `YYYY-MM-DD`. Only upcoming shows are displayed; past ones drop off th
 
 **Band photo / lineup:** the About section shows one full-band photo (`bandPhoto` in `content.js`, file in `images/band/`) with the members named underneath. `members` must be listed **left to right in the order they stand in that photo**. If the photo changes, reorder `members` and update the photo's alt text and `w`/`h` to match. Current photo, left to right: Ben, Erin, Ryan, Judah, Mike.
 
-**Add a video clip:** add the public Instagram post or reel URL to `clips`.
+**Add a video clip:** add the public Instagram or Facebook video URL to `clips`. Use `wide: true` if it was filmed sideways, and `credit: "Name"` if someone outside the band filmed it (only after they've said yes).
 
 **Release the EP:** set `ep.released: true`, fill in `title` and the **public** track links.
 

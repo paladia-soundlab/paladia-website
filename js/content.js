@@ -71,13 +71,16 @@ window.PALADIA = {
   ],
 
   /* ---------- WATCH ----------
-   * Public Instagram posts/reels only. Paste the post's URL.
+   * Public Instagram or Facebook videos. Paste the post's URL.
+   *   wide: true            for videos filmed sideways (landscape)
+   *   credit: "Their Name"  for videos someone else filmed
    * Don't add footage shot by other people (e.g. fan videos, festival
    * footage) until they've said yes.
    */
   clips: [
-    { title: "\"Whole Animal\" live debut — Cat's Eye Pub", url: "https://www.instagram.com/reel/DPKEil9ERDG/" },
-    { title: "\"Whole Animal\" at The Watermelon Room", url: "https://www.instagram.com/reel/Da6I2sLqQrh/" }
+    // Dawn Fowler said yes to this one, December 2026
+    { title: "Live at Cat's Eye Pub, August 2026", url: "https://www.facebook.com/reel/1376652294644176/", wide: true, credit: "Dawn Fowler" },
+    { title: "\"Whole Animal\" live debut — Cat's Eye Pub", url: "https://www.instagram.com/reel/DPKEil9ERDG/" }
   ],
 
   /* ---------- LISTEN ----------
